@@ -1,26 +1,197 @@
-@import "tailwindcss";
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&family=JetBrains+Mono:wght@400;500&display=swap');
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --canvas: #FFFFFF;
+  --ink: #000000;
+  --wash: #F7F7F5;
+  --accent: #E04F38;
+  --disabled: #CCCCCC;
+  
+  --font-sans: 'Inter', sans-serif;
+  --font-heading: 'Space Grotesk', sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+  
+  --transition-fast: 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  --neo-shadow-color: rgba(0, 0, 0, 0.08);
+  --border-thick: 2px solid var(--ink);
+  --border-thin: 1px solid var(--ink);
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+/* Core resets */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html, body {
+  background-color: var(--wash);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  min-height: 100vh;
+  transition: background-color 0.2s ease, color 0.2s ease;
+  overflow-x: clip;
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-heading);
+  font-weight: 700;
+}
+
+code, .mono {
+  font-family: var(--font-mono);
+}
+
+/* Custom scrollbars matching neobrutalism */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--wash);
+  border-left: var(--border-thin);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--ink);
+  border: 2px solid var(--wash);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--accent);
+}
+
+/* Layout utilities */
+.container {
+  width: 100%;
+  max-width: 100%;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+}
+
+.section-title {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  border-bottom: 2px solid var(--ink);
+  padding-bottom: 0.5rem;
+  margin-bottom: 2rem;
+  display: block;
+}
+
+/* Neobrutalist Base Components */
+
+/* Cards */
+.peer-card {
+  border: var(--border-thin);
+  border-radius: 4px;
+  padding: 1.5rem;
+  background: var(--canvas);
+  transition: var(--transition-fast);
+}
+
+.neo-box {
+  border: var(--border-thick);
+  background: var(--canvas);
+  box-shadow: 8px 8px 0px 0px var(--neo-shadow-color);
+  transition: var(--transition-fast);
+}
+
+.neo-box-interactive:hover {
+  transform: translate(-4px, -4px);
+  box-shadow: 12px 12px 0px 0px var(--accent);
+}
+
+.neo-box-interactive:active {
+  transform: translate(0, 0);
+  box-shadow: 8px 8px 0px 0px var(--neo-shadow-color);
+}
+
+/* Primary Neobrutalist Action Button */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1.5rem;
+  font-family: var(--font-heading);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: var(--transition-fast);
+  outline: none;
+  border-radius: 0; /* Strict neobrutalist look */
+}
+
+.btn-primary {
+  background: var(--canvas);
+  border: 3px solid var(--ink);
+  color: var(--ink);
+}
+
+.btn-primary:hover:not(:disabled) {
+  background: var(--ink);
+  color: var(--canvas);
+  transform: translate(-2px, -2px);
+  box-shadow: 4px 4px 0px 0px var(--accent);
+}
+
+.btn-primary:active:not(:disabled) {
+  transform: translate(0, 0);
+  box-shadow: none;
+}
+
+.btn-secondary {
+  background: var(--wash);
+  color: var(--ink);
+  border: 1px solid var(--ink);
+}
+
+.btn-secondary:hover:not(:disabled) {
+  background: var(--canvas);
+  border-width: 2px;
+}
+
+.btn:disabled {
+  border-color: var(--disabled) !important;
+  color: var(--disabled) !important;
+  background: var(--canvas) !important;
+  cursor: not-allowed;
+  box-shadow: none !important;
+  transform: none !important;
+}
+
+/* Text Inputs with Bottom Underline */
+.underlined-input {
+  width: 100%;
+  background: transparent;
+  border-top: none;
+  border-left: none;
+  border-right: none;
+  border-bottom: 2px solid var(--ink);
+  padding: 0.5rem 0;
+  color: var(--ink);
+  font-weight: 500;
+  outline: none;
+  transition: var(--transition-fast);
+  border-radius: 0;
+}
+
+.underlined-input:focus {
+  border-bottom-color: var(--accent);
+}
+
+.underlined-input::placeholder {
+  color: rgba(0, 0, 0, 0.3);
+}
+
+/* Dialog backdrops */
+dialog::backdrop {
+  background: rgba(0, 0, 0, 0.5);
+  backdrop-filter: none; /* Neo-brutalist favors high contrast over blurs */
 }

@@ -1,0 +1,212 @@
+.carouselSection {
+  margin-bottom: 3.5rem;
+  position: relative;
+}
+
+.carouselHeading {
+  font-family: var(--font-heading);
+  font-size: 1.25rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--ink);
+  margin-bottom: 1.25rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.carouselHeading::before {
+  content: "";
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  background: var(--accent);
+  border: 1px solid var(--ink);
+}
+
+.carouselContainer {
+  position: relative;
+  width: 100%;
+  background: var(--canvas);
+  border: 3px solid var(--ink);
+  box-shadow: 8px 8px 0px 0px var(--ink);
+  overflow: hidden;
+}
+
+.carouselTrack {
+  display: flex;
+  transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+  width: 100%;
+}
+
+.carouselSlide {
+  min-width: 100%;
+  width: 100%;
+  padding: 3rem 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  position: relative;
+}
+
+@media (min-width: 768px) {
+  .carouselSlide {
+    padding: 3.5rem 4.5rem;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 3rem;
+  }
+}
+
+.slideContent {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.slideMeta {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.categoryTag {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: #ffffff;
+  background: var(--accent);
+  padding: 0.2rem 0.6rem;
+  border: 1px solid var(--ink);
+}
+
+.dateText {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.slideTitle {
+  font-family: var(--font-heading);
+  font-size: 2rem;
+  font-weight: 700;
+  line-height: 1.15;
+  color: var(--ink);
+  text-transform: uppercase;
+}
+
+@media (min-width: 768px) {
+  .slideTitle {
+    font-size: 2.75rem;
+  }
+}
+
+.slideDescription {
+  font-size: 0.95rem;
+  line-height: 1.6;
+  color: var(--ink);
+  opacity: 0.8;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.slideVenue {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--ink);
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  font-weight: 500;
+}
+
+.slideAction {
+  align-self: flex-start;
+  margin-top: 0.5rem;
+}
+
+.navButton {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background: var(--canvas);
+  border: 2px solid var(--ink);
+  color: var(--ink);
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: var(--transition-fast);
+  z-index: 5;
+}
+
+.navButton:hover {
+  background: var(--wash);
+  transform: translateY(-50%) scale(1.05);
+}
+
+.prevBtn {
+  left: 0.75rem;
+}
+
+.nextBtn {
+  right: 0.75rem;
+}
+
+.indicators {
+  position: absolute;
+  bottom: 0.75rem;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 0.5rem;
+  z-index: 5;
+}
+
+.indicator {
+  width: 12px;
+  height: 12px;
+  background: var(--canvas);
+  border: 1px solid var(--ink);
+  cursor: pointer;
+  transition: var(--transition-fast);
+}
+
+.indicatorActive {
+  background: var(--ink);
+  transform: scale(1.1);
+}
+
+.slideImageContainer {
+  width: 100%;
+  max-width: 260px;
+  border: 3px solid var(--ink);
+  box-shadow: 4px 4px 0px 0px var(--ink);
+  flex-shrink: 0;
+  background: var(--wash);
+  overflow: hidden;
+  aspect-ratio: 1 / 1;
+  display: none;
+}
+
+@media (min-width: 600px) {
+  .slideImageContainer {
+    display: block;
+  }
+}
+
+.slideImage {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}

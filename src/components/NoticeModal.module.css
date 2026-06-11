@@ -1,0 +1,239 @@
+.modalOverlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  padding: 1.5rem;
+  animation: fadeIn 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.modalContent {
+  background: var(--canvas);
+  border: 3px solid var(--ink);
+  box-shadow: 12px 12px 0px 0px var(--ink);
+  border-radius: 4px;
+  width: 100%;
+  max-width: 600px;
+  overflow: hidden;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  max-height: 90vh;
+  animation: scaleIn 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.closeButton {
+  position: absolute;
+  top: 1.25rem;
+  right: 1.25rem;
+  background: var(--canvas);
+  border: 2px solid var(--ink);
+  color: var(--ink);
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: var(--transition-fast);
+  z-index: 10;
+}
+
+.closeButton:hover {
+  background: var(--accent);
+  color: #fff;
+  transform: rotate(90deg);
+}
+
+.modalBody {
+  padding: 2.5rem;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.headerInfo {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin-top: 0.5rem;
+}
+
+.category {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--accent);
+  background: rgba(224, 79, 56, 0.1);
+  padding: 0.2rem 0.6rem;
+  border: 1px solid var(--ink);
+  align-self: flex-start;
+}
+
+.title {
+  font-family: var(--font-heading);
+  font-size: 1.85rem;
+  font-weight: 700;
+  line-height: 1.15;
+  color: var(--ink);
+  text-transform: uppercase;
+}
+
+.gridDetails {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+  background: var(--wash);
+  border: 2px solid var(--ink);
+  padding: 1.25rem;
+}
+
+@media (min-width: 480px) {
+  .gridDetails {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.detailItem {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+}
+
+.iconContainer {
+  background: var(--canvas);
+  color: var(--accent);
+  padding: 0.5rem;
+  border: 1.5px solid var(--ink);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.detailLabel {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--ink);
+  opacity: 0.5;
+  text-transform: uppercase;
+  font-weight: 700;
+}
+
+.detailValue {
+  font-family: var(--font-sans);
+  font-size: 0.95rem;
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.monoDetail {
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  color: var(--ink);
+  font-weight: 500;
+}
+
+.descriptionSection {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.sectionHeading {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--ink);
+  opacity: 0.5;
+  font-weight: 700;
+}
+
+.descriptionText {
+  font-size: 0.95rem;
+  line-height: 1.6;
+  color: var(--ink);
+}
+
+.modalFooter {
+  border-top: 2px solid var(--ink);
+  padding: 1.5rem 2.5rem;
+  display: flex;
+  gap: 1rem;
+  justify-content: flex-end;
+  background: var(--wash);
+}
+
+.registerBtn {
+  background: var(--canvas);
+  border: 3px solid var(--ink);
+  color: var(--ink);
+  font-family: var(--font-heading);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  box-shadow: 4px 4px 0px 0px var(--ink);
+}
+
+.registerBtn:hover:not(:disabled) {
+  background: var(--ink);
+  color: var(--canvas);
+  transform: translate(-2px, -2px);
+  box-shadow: 6px 6px 0px 0px var(--accent);
+}
+
+.registerBtn:active:not(:disabled) {
+  transform: translate(0, 0);
+  box-shadow: 4px 4px 0px 0px var(--ink);
+}
+
+.registerBtn:disabled {
+  background: #10b981 !important;
+  color: #fff !important;
+  border-color: var(--ink) !important;
+  cursor: not-allowed;
+  box-shadow: none !important;
+  transform: none !important;
+}
+
+.modalImageContainer {
+  width: 100%;
+  height: 200px;
+  border-bottom: 3px solid var(--ink);
+  background: var(--wash);
+  overflow: hidden;
+  position: relative;
+}
+
+.modalImage {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes scaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}

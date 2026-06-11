@@ -1,0 +1,22 @@
+datasource db {
+  provider = "sqlite"
+  url      = "file:./dev.db"
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+model Notice {
+  id          String   @id @default(uuid())
+  title       String
+  description String
+  category    String   // ACADEMIC, CULTURAL, SPORTS, TECHNICAL, CAREER, OTHER
+  date        DateTime // Event Date and Time
+  venue       String
+  organizer   String
+  contact     String
+  isFeatured  Boolean  @default(false)
+  image       String?
+  createdAt   DateTime @default(now())
+}
