@@ -1,36 +1,74 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# Campus Notice Board — Neobrutalist Bento Grid Layout
+
+A modern, high-contrast, neobrutalist **College Event Notice Board** web application built with Next.js, Prisma, and a local SQLite database.
+
+## Key Features
+
+*   **Premium Neobrutalist Design System**: Standard-compliant light-theme UI using solid black borders (`2px`/`3px`), high-contrast ink-on-paper styling, flat offset shadow tokens, and micro-animations.
+*   **Space-Efficient Bento Grid**: Compact, zero-wasted-space grid layout grouping:
+    *   *Featured Carousel*: Automatic banner rotator with high-contrast indicator dots.
+    *   *Bulletins Feed*: Filterable notice cards utilizing CSS column-spans.
+    *   *Sticky Controls Card*: Category selectors, sorting controls, and search filters that remain floating in view while scrolling.
+    *   *Sticky Stats Widget*: Live Campus Pulse metrics showing total bulletins and category breakdowns.
+*   **Performance Optimization**:
+    *   `localStorage` based client-side SWR (Stale-While-Revalidate) caching to prevent layout shifts (CLS) on page loads.
+    *   `content-visibility: auto` rendering optimizations on feed lists to ensure smooth scrolling and low memory usage on lower-tier mobile hardware.
+*   **Admin Console**: Secure admin dashboard (passcode protected: `admin123`) to post new notices with venues, times, and optional flyer images.
+
+## Technology Stack
+
+*   **Frontend Framework**: Next.js 16 (App Router, Turbopack)
+*   **Styling**: Pure CSS & CSS Modules (vanilla design system, Tailwind-free)
+*   **Database & ORM**: SQLite & Prisma Client v6
+*   **Icons**: Lucide React
+
+---
 
 ## Getting Started
 
-First, run the development server:
+### 1. Install Dependencies
 
+Clone the project and install standard npm packages:
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+### 2. Configure & Seed Database
 
-You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
+Ensure SQLite database schema is applied and populate with the default mock college notices:
+```bash
+# Push the schema definitions
+npx prisma db push
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+# Seed the database with sample bulletins (Hackathon, Cultural fest, AI seminars)
+npx prisma db seed
+```
 
-## Learn More
+### 3. Start Development Server
 
-To learn more about Next.js, take a look at the following resources:
+Run the development server locally:
+```bash
+npm run dev
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Open [http://localhost:3000](http://localhost:3000) inside your web browser.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+---
 
-## Deploy on Vercel
+## Database Schema Model
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+The local SQLite database holds a single table defined under `prisma/schema.prisma`:
+```prisma
+model Notice {
+  id          String   @id @default(uuid())
+  title       String
+  description String
+  category    String   // TECHNICAL, CULTURAL, SPORTS, ACADEMIC, CAREER, OTHER
+  date        DateTime
+  venue       String
+  organizer   String
+  image       String?  // Optional image flyer URL/path
+  isFeatured  Boolean  @default(false)
+  createdAt   DateTime @default(now())
+}
+```
