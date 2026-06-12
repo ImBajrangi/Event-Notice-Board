@@ -1,13 +1,14 @@
 'use client';
 
 import React, { useState, useEffect } from 'react';
-import { Search, SlidersHorizontal, Plus, Shield, ClipboardList } from 'lucide-react';
+import { Search, SlidersHorizontal, Plus, Shield, ClipboardList, Bell, BellRing } from 'lucide-react';
 import styles from './page.module.css';
 
 import NoticeCard from '@/components/NoticeCard';
 import NoticeModal from '@/components/NoticeModal';
 import NoticeCarousel from '@/components/NoticeCarousel';
 import AdminPanel from '@/components/AdminPanel';
+import AuthModal from '@/components/AuthModal';
 import { fetchNoticesWithSWR } from '@/lib/cache';
 
 export default function Home() {
@@ -25,10 +26,119 @@ export default function Home() {
   const [showAdmin, setShowAdmin] = useState(false);
   const [loading, setLoading] = useState(true);
 
-  // Load notices
+  // Notifications State
+  const [notificationPermission, setNotificationPermission] = useState('default');
+
+  // User Authentication State
+  const [currentUser, setCurrentUser] = useState(null);
+  const [showAuthModal, setShowAuthModal] = useState(false);
+
+  // Client hydration state
+  const [mounted, setMounted] = useState(false);
+
+  // Load notices and session on mount
   useEffect(() => {
+    setMounted(true);
     // Fetch notices using SWR caching strategy
     loadNotices();
+    // Fetch user session
+    fetchCurrentUser();
+  }, []);
+
+  const fetchCurrentUser = async () => {
+    try {
+      const res = await fetch('/api/auth/me');
+      if (res.ok) {
+        const data = await res.json();
+        setCurrentUser(data.user);
+      }
+    } catch (err) {
+      // No active session
+    }
+  };
+
+  const handleLogout = async () => {
+    try {
+      const res = await fetch('/api/auth/logout', { method: 'POST' });
+      if (res.ok) {
+        setCurrentUser(null);
+        setShowAdmin(false);
+      }
+    } catch (err) {
+      console.error('Logout error:', err);
+    }
+  };
+
+  // Check notification permission on mount
+  useEffect(() => {
+    if (typeof window !== 'undefined' && 'Notification' in window) {
+      setNotificationPermission(Notification.permission);
+    }
+  }, []);
+
+  const requestNotificationPermission = async () => {
+    if (typeof window !== 'undefined' && 'Notification' in window) {
+      // If already denied, browsers won't re-prompt — guide the user
+      if (Notification.permission === 'denied') {
+        alert('Notifications are blocked by your browser.\n\nTo enable them:\n1. Click the lock/info icon in the address bar\n2. Find "Notifications" and set it to "Allow"\n3. Reload the page');
+        return;
+      }
+      const permission = await Notification.requestPermission();
+      setNotificationPermission(permission);
+      if (permission === 'granted') {
+        new Notification('Notifications Enabled', {
+          body: 'You will now receive system notifications for new campus events!',
+          icon: '/favicon.ico',
+        });
+      }
+    }
+  };
+
+  const showSystemNotification = (notice) => {
+    if (typeof window !== 'undefined' && 'Notification' in window && Notification.permission === 'granted') {
+      const notification = new Notification(notice.title, {
+        body: `${notice.category} - ${notice.organizer}\nVenue: ${notice.venue}\nDate: ${new Date(notice.date).toLocaleDateString()}`,
+        icon: '/favicon.ico',
+        tag: notice.id,
+      });
+
+      notification.onclick = () => {
+        window.focus();
+        setActiveNotice(notice);
+        notification.close();
+      };
+    }
+  };
+
+  // Background polling for new notices
+  useEffect(() => {
+    const pollInterval = setInterval(() => {
+      // Bypass browser cache-control to ensure instant delivery of new events
+      fetch('/api/notices?t=' + Date.now(), { cache: 'no-store' })
+        .then(res => {
+          if (res.ok) return res.json();
+          throw new Error('Failed to fetch notices in background');
+        })
+        .then(newNotices => {
+          setNotices(prevNotices => {
+            // Robust check: Compare IDs to identify new notices, handling deletions and updates correctly
+            if (prevNotices && prevNotices.length > 0) {
+              const prevIds = new Set(prevNotices.map(n => n.id));
+              const freshNotices = newNotices.filter(n => !prevIds.has(n.id));
+
+              if (freshNotices.length > 0) {
+                freshNotices.forEach(notice => {
+                  showSystemNotification(notice);
+                });
+              }
+            }
+            return newNotices;
+          });
+        })
+        .catch(err => console.warn('Background polling error:', err));
+    }, 15000);
+
+    return () => clearInterval(pollInterval);
   }, []);
 
   const loadNotices = () => {
@@ -48,12 +158,16 @@ export default function Home() {
 
   // Process filters, searches, and sorts whenever data or options change
   useEffect(() => {
+    const now = new Date();
+    // Exclude past notices dynamically (event date and time has passed current time)
+    const activeNotices = notices.filter(n => new Date(n.date) >= now);
+
     // 1. Featured notices
-    const featured = notices.filter(n => n.isFeatured);
+    const featured = activeNotices.filter(n => n.isFeatured);
     setFeaturedNotices(featured);
 
     // 2. Main notices filtering
-    let processed = [...notices];
+    let processed = [...activeNotices];
 
     // Category filter
     if (selectedCategory !== 'ALL') {
@@ -113,13 +227,56 @@ export default function Home() {
             </div>
           
             <div className={styles.headerActions}>
-              <button 
-                className="btn btn-primary" 
-                onClick={() => setShowAdmin(!showAdmin)}
-              >
-                <Shield size={16} />
-                {showAdmin ? 'View Dashboard' : 'Admin Console'}
-              </button>
+              {mounted && typeof window !== 'undefined' && 'Notification' in window && notificationPermission !== 'granted' && (
+                <button
+                  className={`${styles.notificationBtn} ${notificationPermission === 'granted' ? styles.notificationBtnActive : ''}`}
+                  onClick={requestNotificationPermission}
+                  title={
+                    notificationPermission === 'granted'
+                      ? 'System Notifications Enabled'
+                      : notificationPermission === 'denied'
+                      ? 'System Notifications Blocked (Check browser settings)'
+                      : 'Enable System Notifications'
+                  }
+                  disabled={false}
+                >
+                  {notificationPermission === 'granted' ? (
+                    <BellRing size={16} className={styles.bellActiveIcon} />
+                  ) : (
+                    <Bell size={16} />
+                  )}
+                  <span className={styles.notificationBtnText}>
+                    {notificationPermission === 'granted' ? 'Alerts On' : 'Enable Alerts'}
+                  </span>
+                </button>
+              )}
+              
+              {currentUser ? (
+                <>
+                  <div className={styles.userProfile}>
+                    <span className={styles.userName}>Hello, {currentUser.name}</span>
+                    <span className={styles.userRole}>{currentUser.role}</span>
+                  </div>
+                  
+                  {currentUser.role === 'ADMIN' && (
+                    <button 
+                      className="btn btn-primary" 
+                      onClick={() => setShowAdmin(!showAdmin)}
+                    >
+                      <Shield size={16} />
+                      {showAdmin ? 'View Feed' : 'Admin Console'}
+                    </button>
+                  )}
+                  
+                  <button className="btn btn-secondary" onClick={handleLogout}>
+                    Logout
+                  </button>
+                </>
+              ) : (
+                <button className="btn btn-primary" onClick={() => setShowAuthModal(true)}>
+                  Sign In
+                </button>
+              )}
             </div>
           </header>
 
@@ -258,6 +415,17 @@ export default function Home() {
         <NoticeModal 
           notice={activeNotice} 
           onClose={() => setActiveNotice(null)} 
+        />
+      )}
+
+      {/* Auth Modal Overlay */}
+      {showAuthModal && (
+        <AuthModal
+          onClose={() => setShowAuthModal(false)}
+          onLoginSuccess={(user) => {
+            setCurrentUser(user);
+            loadNotices();
+          }}
         />
       )}
     </div>

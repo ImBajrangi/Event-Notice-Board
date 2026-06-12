@@ -6,7 +6,12 @@ const prismaClientSingleton = () => {
 
 const globalForPrisma = globalThis;
 
-const prisma = globalForPrisma.prismaGlobal ?? prismaClientSingleton();
+let prisma = globalForPrisma.prismaGlobal ?? prismaClientSingleton();
+
+// Defensive check to handle hot-reloads during database schema updates
+if (prisma && !prisma.user) {
+  prisma = prismaClientSingleton();
+}
 
 export default prisma;
 

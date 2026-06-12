@@ -352,3 +352,102 @@
   font-size: 0.85rem;
   max-width: 280px;
 }
+
+/* Notification Toggle Button */
+.notificationBtn {
+  background: var(--canvas);
+  color: var(--ink);
+  border: 3px solid var(--ink);
+  padding: 0.5rem 1rem;
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  transition: var(--transition-fast);
+  box-shadow: 4px 4px 0px 0px var(--ink);
+}
+
+.notificationBtn:hover:not(:disabled) {
+  background: var(--wash);
+  transform: translate(-2px, -2px);
+  box-shadow: 6px 6px 0px 0px var(--ink);
+}
+
+.notificationBtn:active:not(:disabled) {
+  transform: translate(0px, 0px);
+  box-shadow: 2px 2px 0px 0px var(--ink);
+}
+
+.notificationBtn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  box-shadow: 2px 2px 0px 0px var(--ink);
+  transform: translate(2px, 2px);
+  border-color: rgba(0, 0, 0, 0.3);
+  color: rgba(0, 0, 0, 0.4);
+}
+
+.notificationBtnActive {
+  background: var(--wash);
+  border-color: var(--ink);
+  color: var(--ink);
+  box-shadow: 4px 4px 0px 0px var(--ink);
+}
+
+.bellActiveIcon {
+  color: var(--accent);
+  animation: bellRing 2s ease-in-out infinite;
+  transform-origin: top center;
+}
+
+.notificationBtnText {
+  display: inline;
+}
+
+@media (max-width: 600px) {
+  .notificationBtnText {
+    display: none;
+  }
+  .notificationBtn {
+    padding: 0.5rem;
+  }
+}
+
+@keyframes bellRing {
+  0% { transform: rotate(0); }
+  5% { transform: rotate(15deg); }
+  10% { transform: rotate(-15deg); }
+  15% { transform: rotate(10deg); }
+  20% { transform: rotate(-10deg); }
+  25% { transform: rotate(4deg); }
+  30% { transform: rotate(-4deg); }
+  35% { transform: rotate(0); }
+  100% { transform: rotate(0); }
+}
+
+/* User Profile Header */
+.userProfile {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  font-family: var(--font-sans);
+}
+
+.userName {
+  font-weight: 700;
+  font-size: 0.85rem;
+  color: var(--ink);
+}
+
+.userRole {
+  font-family: var(--font-mono);
+  font-size: 8px;
+  text-transform: uppercase;
+  color: var(--accent);
+  font-weight: bold;
+}
