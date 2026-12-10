@@ -1,0 +1,20 @@
+{
+  "0": "auth.js",
+  "1": "page.js",
+  "2": "System Architecture & Technical Workings Document",
+  "3": "devDependencies",
+  "4": "dependencies",
+  "5": "package.json",
+  "6": "Campus Notice Board — Neobrutalist Bento Grid Layout",
+  "7": "getSessionUser",
+  "8": "seed.js",
+  "9": "Design System: Neobrutalist \"Paper & Ink\" DNA",
+  "10": "compilerOptions",
+  "11": "layout.js",
+  "12": "AGENTS.md",
+  "13": "eslint.config.mjs",
+  "14": "next.config.mjs",
+  "15": "logout/route.js",
+  "16": "verify/route.js",
+  "17": "CLAUDE.md"
+}

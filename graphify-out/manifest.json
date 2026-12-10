@@ -1,0 +1,192 @@
+{
+  "eslint.config.mjs": {
+    "mtime": 1781173054.0,
+    "ast_hash": "bcb00e240634dd9448e57386fdff1902",
+    "semantic_hash": ""
+  },
+  "jsconfig.json": {
+    "mtime": 1781173054.0,
+    "ast_hash": "373b4d3b81ad935084b8292c8233423e",
+    "semantic_hash": ""
+  },
+  "next.config.mjs": {
+    "mtime": 1781173054.0,
+    "ast_hash": "9b2513e16440eb1cf02bc3ff4b3d8a34",
+    "semantic_hash": ""
+  },
+  "package.json": {
+    "mtime": 1781173293.0,
+    "ast_hash": "58d56f993cd44232802b0dfa7bfd6c0d",
+    "semantic_hash": ""
+  },
+  "prisma/seed.js": {
+    "mtime": 1796785830.7303457,
+    "ast_hash": "2869e468d5e89c7860c88e0e488168c0",
+    "semantic_hash": ""
+  },
+  "src/app/api/auth/login/route.js": {
+    "mtime": 1796785855.0282369,
+    "ast_hash": "2abb26990e054b68b5786684ccaebcf0",
+    "semantic_hash": ""
+  },
+  "src/app/api/auth/logout/route.js": {
+    "mtime": 1781235113.9424508,
+    "ast_hash": "bd490a35cc2c97d67e938a07763eb846",
+    "semantic_hash": ""
+  },
+  "src/app/api/auth/me/route.js": {
+    "mtime": 1781235109.7233016,
+    "ast_hash": "02b2f97709536a5e6a1d5a443149ce66",
+    "semantic_hash": ""
+  },
+  "src/app/api/auth/register/route.js": {
+    "mtime": 1796785855.0574088,
+    "ast_hash": "7bd9a5c2b934ab95e1ef20e88062fb54",
+    "semantic_hash": ""
+  },
+  "src/app/api/auth/session/route.js": {
+    "mtime": 1796785855.0882046,
+    "ast_hash": "65712b9047f0adad3b782122e1c79cbf",
+    "semantic_hash": ""
+  },
+  "src/app/api/auth/verify/route.js": {
+    "mtime": 1796785855.1148784,
+    "ast_hash": "109076cf1cc39f5afd6839e19c60e608",
+    "semantic_hash": ""
+  },
+  "src/app/api/notices/[id]/register/route.js": {
+    "mtime": 1796886613.511173,
+    "ast_hash": "6537326e579a0e7cb21a9568e30e4b25",
+    "semantic_hash": ""
+  },
+  "src/app/api/notices/[id]/route.js": {
+    "mtime": 1796785855.19215,
+    "ast_hash": "fc3ad16f0c9a24ec1000faa8ce3fac58",
+    "semantic_hash": ""
+  },
+  "src/app/api/notices/route.js": {
+    "mtime": 1796785855.142849,
+    "ast_hash": "6f436ba4a67ca3935eec188d19c12443",
+    "semantic_hash": ""
+  },
+  "src/app/layout.js": {
+    "mtime": 1781173361.0,
+    "ast_hash": "b206b48f55b8b16a6a295c50f857acec",
+    "semantic_hash": ""
+  },
+  "src/app/page.js": {
+    "mtime": 1796785962.1151757,
+    "ast_hash": "650bcffd449a81639f67c151ffabe46b",
+    "semantic_hash": ""
+  },
+  "src/components/AdminPanel.js": {
+    "mtime": 1796886713.227954,
+    "ast_hash": "c9bb535bc3897433d4c0525df38be8cf",
+    "semantic_hash": ""
+  },
+  "src/components/AuthModal.js": {
+    "mtime": 1796785942.7231433,
+    "ast_hash": "e7028c6a7cdb7bf1b83c5386a230ff08",
+    "semantic_hash": ""
+  },
+  "src/components/NoticeCard.js": {
+    "mtime": 1796785942.7525384,
+    "ast_hash": "95be71bc232bff3451e32dfd60071201",
+    "semantic_hash": ""
+  },
+  "src/components/NoticeCarousel.js": {
+    "mtime": 1796785942.8300138,
+    "ast_hash": "d3dd52e1f0f07aec793fbe9e917d652a",
+    "semantic_hash": ""
+  },
+  "src/components/NoticeModal.js": {
+    "mtime": 1796785942.8556995,
+    "ast_hash": "0a91aef5244b9870e5c8e399d6409146",
+    "semantic_hash": ""
+  },
+  "src/lib/auth.js": {
+    "mtime": 1796785854.9142509,
+    "ast_hash": "7d8fd80576b0e4ce11e362c7ddcfd281",
+    "semantic_hash": ""
+  },
+  "src/lib/cache.js": {
+    "mtime": 1796785878.1096792,
+    "ast_hash": "3dea474760dbba02bc3eb054ce7484a2",
+    "semantic_hash": ""
+  },
+  "src/lib/db.js": {
+    "mtime": 1796785854.9708416,
+    "ast_hash": "d5dfc2e68e273c3020d7af2a638c70b2",
+    "semantic_hash": ""
+  },
+  "AGENTS.md": {
+    "mtime": 1781173137.0,
+    "ast_hash": "9e09241799026ac05be315a2f0b50055",
+    "semantic_hash": ""
+  },
+  "CLAUDE.md": {
+    "mtime": 1781173137.0,
+    "ast_hash": "5c27369b226fcf2be8a6cfe52224e767",
+    "semantic_hash": ""
+  },
+  "DESIGN.md": {
+    "mtime": 1781173712.0,
+    "ast_hash": "ca8cd4467a931dd3fd20516c4038107c",
+    "semantic_hash": ""
+  },
+  "DOCUMENTATION.md": {
+    "mtime": 1781241285.1878216,
+    "ast_hash": "e1119d389365fdf4538a01690890be4a",
+    "semantic_hash": ""
+  },
+  "README.md": {
+    "mtime": 1781174607.76137,
+    "ast_hash": "b119da4c5b05e85718caad8c4c857ae1",
+    "semantic_hash": ""
+  },
+  "public/file.svg": {
+    "mtime": 1781173054.0,
+    "ast_hash": "d09f95206c3fa0bb9bd9fefabfd0ea71",
+    "semantic_hash": ""
+  },
+  "public/globe.svg": {
+    "mtime": 1781173054.0,
+    "ast_hash": "2aaafa6a49b6563925fe440891e32717",
+    "semantic_hash": ""
+  },
+  "public/images/ai_seminar.webp": {
+    "mtime": 1796785809.9736037,
+    "ast_hash": "4ae034e4489315763fb2897973e592fe",
+    "semantic_hash": ""
+  },
+  "public/images/cultural.webp": {
+    "mtime": 1796785810.6827865,
+    "ast_hash": "d4f928bc178360939866c57de9f71304",
+    "semantic_hash": ""
+  },
+  "public/images/hackathon.webp": {
+    "mtime": 1796785811.52444,
+    "ast_hash": "d298b3e086d6f8f9bf19b88adfb53fe8",
+    "semantic_hash": ""
+  },
+  "public/next.svg": {
+    "mtime": 1781173054.0,
+    "ast_hash": "8e061864f388b47f33a1c3780831193e",
+    "semantic_hash": ""
+  },
+  "public/vercel.svg": {
+    "mtime": 1781173054.0,
+    "ast_hash": "c0af2f507b369b085b35ef4bbe3bcf1e",
+    "semantic_hash": ""
+  },
+  "public/window.svg": {
+    "mtime": 1781173054.0,
+    "ast_hash": "a2760511c65806022ad20adf74370ff3",
+    "semantic_hash": ""
+  },
+  "src/app/api/users/route.js": {
+    "mtime": 1796886613.4799879,
+    "ast_hash": "e92394e0040de9eebf0262ce58a3ed25",
+    "semantic_hash": ""
+  }
+}
