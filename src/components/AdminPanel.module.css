@@ -257,8 +257,122 @@
 }
 
 .removeImageBtn:hover {
-  transform: translate(-2px, -2px) !important;
-  box-shadow: 5px 5px 0px 0px var(--ink) !important;
+  background: #dc2626 !important;
+}
+
+.manageSection {
+  margin-top: 2.5rem;
+  border-top: 3px solid var(--ink);
+  padding-top: 1.75rem;
+}
+
+.manageHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+.manageList {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.manageRow {
+  border: 2px solid var(--ink);
+  background: var(--wash);
+  padding: 0.9rem 1rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.manageInfo {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  min-width: 220px;
+  flex: 1;
+}
+
+.manageMeta {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: rgba(0, 0, 0, 0.7);
+}
+
+.manageActions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.attendeesBox {
+  width: 100%;
+  margin-top: 0.5rem;
+  border-top: 2px dashed var(--ink);
+  padding-top: 0.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.attendeeItem {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  background: var(--canvas);
+  border: 1px solid var(--ink);
+  padding: 0.45rem 0.75rem;
+  font-size: 0.85rem;
+}
+
+.userControls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-bottom: 1rem;
+  align-items: flex-end;
+}
+
+.userSearch {
+  flex: 1;
+  min-width: 200px;
+}
+
+.roleBadge {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 700;
+  padding: 2px 7px;
+  border: 1.5px solid var(--ink);
+  text-transform: uppercase;
+}
+
+.roleBadgeAdmin {
+  background: var(--accent);
+  color: #ffffff;
+}
+
+.roleBadgeUser {
+  background: var(--canvas);
+  color: var(--ink);
+}
+
+@media (max-width: 640px) {
+  .panelContainer {
+    padding: 1.25rem;
+    margin-top: 1.5rem;
+  }
 }
 
 .imageErrorText {

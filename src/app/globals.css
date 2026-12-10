@@ -101,13 +101,12 @@ code, .mono {
 }
 
 .neo-box-interactive:hover {
-  transform: translate(-4px, -4px);
-  box-shadow: 12px 12px 0px 0px var(--accent);
+  border-color: var(--ink);
+  box-shadow: 10px 10px 0px 0px var(--accent);
 }
 
 .neo-box-interactive:active {
-  transform: translate(0, 0);
-  box-shadow: 8px 8px 0px 0px var(--neo-shadow-color);
+  box-shadow: 4px 4px 0px 0px var(--neo-shadow-color);
 }
 
 /* Primary Neobrutalist Action Button */
@@ -137,30 +136,61 @@ code, .mono {
 .btn-primary:hover:not(:disabled) {
   background: var(--ink);
   color: var(--canvas);
-  transform: translate(-2px, -2px);
   box-shadow: 4px 4px 0px 0px var(--accent);
 }
 
 .btn-primary:active:not(:disabled) {
-  transform: translate(0, 0);
+  transform: translate(1px, 1px);
   box-shadow: none;
 }
 
 .btn-secondary {
   background: var(--wash);
   color: var(--ink);
-  border: 1px solid var(--ink);
+  border: 2px solid var(--ink);
 }
 
 .btn-secondary:hover:not(:disabled) {
   background: var(--canvas);
-  border-width: 2px;
+  box-shadow: 3px 3px 0px 0px var(--ink);
+}
+
+.btn-danger {
+  background: var(--accent);
+  color: #ffffff;
+  border: 2px solid var(--ink);
+}
+
+.btn-danger:hover:not(:disabled) {
+  background: #b93622;
+}
+
+.btn[aria-busy='true'] {
+  opacity: 0.88 !important;
+  cursor: wait !important;
+}
+
+.neo-spinner {
+  width: 14px;
+  height: 14px;
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  border-radius: 50%;
+  display: inline-block;
+  flex-shrink: 0;
+  animation: neoSpin 0.65s linear infinite;
+}
+
+@keyframes neoSpin {
+  to {
+    transform: rotate(360deg);
+  }
 }
 
 .btn:disabled {
   border-color: var(--disabled) !important;
-  color: var(--disabled) !important;
-  background: var(--canvas) !important;
+  color: #666666 !important;
+  background: var(--wash) !important;
   cursor: not-allowed;
   box-shadow: none !important;
   transform: none !important;

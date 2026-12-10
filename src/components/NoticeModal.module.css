@@ -48,7 +48,6 @@
 .closeButton:hover {
   background: var(--accent);
   color: #fff;
-  transform: rotate(90deg);
 }
 
 .modalBody {
@@ -187,22 +186,69 @@
 .registerBtn:hover:not(:disabled) {
   background: var(--ink);
   color: var(--canvas);
-  transform: translate(-2px, -2px);
-  box-shadow: 6px 6px 0px 0px var(--accent);
+  box-shadow: 4px 4px 0px 0px var(--accent);
 }
 
 .registerBtn:active:not(:disabled) {
-  transform: translate(0, 0);
-  box-shadow: 4px 4px 0px 0px var(--ink);
+  transform: translate(1px, 1px);
+  box-shadow: 2px 2px 0px 0px var(--ink);
+}
+
+.registerBtnRegistered {
+  background: #059669 !important;
+  color: #ffffff !important;
+  border: 3px solid var(--ink) !important;
 }
 
 .registerBtn:disabled {
-  background: #10b981 !important;
-  color: #fff !important;
-  border-color: var(--ink) !important;
+  opacity: 0.72;
   cursor: not-allowed;
   box-shadow: none !important;
-  transform: none !important;
+}
+
+.rsvpBanner {
+  background: var(--wash);
+  border: 2px solid var(--ink);
+  padding: 0.85rem 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.rsvpGuestGrid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.65rem;
+}
+
+@media (min-width: 520px) {
+  .rsvpGuestGrid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.rsvpInput {
+  width: 100%;
+  background: var(--canvas);
+  border: 2px solid var(--ink);
+  padding: 0.5rem 0.65rem;
+  font-size: 0.85rem;
+  color: var(--ink);
+  outline: none;
+}
+
+.rsvpInput:focus {
+  border-color: var(--accent);
+}
+
+@media (max-width: 600px) {
+  .modalBody {
+    padding: 1.25rem;
+  }
+  .modalFooter {
+    padding: 1rem 1.25rem;
+    flex-wrap: wrap;
+  }
 }
 
 .modalImageContainer {

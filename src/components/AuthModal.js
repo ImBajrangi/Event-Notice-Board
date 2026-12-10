@@ -1,14 +1,21 @@
-import React, { useState } from 'react';
+import React, { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { X, Mail, Lock, User as UserIcon, ShieldAlert, Key } from 'lucide-react';
 import styles from './AuthModal.module.css';
 
 export default function AuthModal({ onClose, onLoginSuccess }) {
   const [activeTab, setActiveTab] = useState('login'); // 'login' or 'register'
-  
+
+  // Sliding active tab indicator (zero drift on mount via useLayoutEffect)
+  const tabContainerRef = useRef(null);
+  const loginTabRef = useRef(null);
+  const registerTabRef = useRef(null);
+  const [slider, setSlider] = useState({ left: 0, width: 0, ready: false });
+  const [animateSlider, setAnimateSlider] = useState(false);
+
   // Login fields
   const [loginEmail, setLoginEmail] = useState('');
   const [loginPassword, setLoginPassword] = useState('');
-  
+
   // Register fields
   const [regName, setRegName] = useState('');
   const [regEmail, setRegEmail] = useState('');
@@ -19,8 +26,35 @@ export default function AuthModal({ onClose, onLoginSuccess }) {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
 
+  useLayoutEffect(() => {
+    const activeBtn = activeTab === 'login' ? loginTabRef.current : registerTabRef.current;
+    if (activeBtn) {
+      setSlider({
+        left: Math.round(activeBtn.offsetLeft),
+        width: Math.round(activeBtn.offsetWidth),
+        ready: true,
+      });
+    }
+    const raf = requestAnimationFrame(() => setAnimateSlider(true));
+    return () => cancelAnimationFrame(raf);
+  }, [activeTab]);
+
+  useEffect(() => {
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    const onKeyDown = (e) => {
+      if (e.key === 'Escape') onClose();
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener('keydown', onKeyDown);
+    };
+  }, [onClose]);
+
   const handleLoginSubmit = async (e) => {
     e.preventDefault();
+    if (loading) return;
     setError('');
     setLoading(true);
 
@@ -45,6 +79,7 @@ export default function AuthModal({ onClose, onLoginSuccess }) {
 
   const handleRegisterSubmit = async (e) => {
     e.preventDefault();
+    if (loading) return;
     setError('');
     setLoading(true);
 
@@ -73,22 +108,40 @@ export default function AuthModal({ onClose, onLoginSuccess }) {
   };
 
   return (
-    <div className={styles.overlay}>
-      <div className={styles.modal}>
+    <div
+      className={styles.overlay}
+      role="presentation"
+      onClick={(e) => {
+        if (e.target === e.currentTarget) onClose();
+      }}
+    >
+      <div className={styles.modal} role="dialog" aria-modal="true" aria-labelledby="auth-modal-title">
         {/* Header */}
         <div className={styles.header}>
-          <h2 className={styles.title}>
+          <h2 id="auth-modal-title" className={styles.title}>
             {activeTab === 'login' ? 'Access Board' : 'Create Account'}
           </h2>
-          <button className={styles.closeBtn} onClick={onClose}>
+          <button type="button" className={styles.closeBtn} onClick={onClose} aria-label="Close sign in dialog">
             <X size={20} />
           </button>
         </div>
 
-        {/* Tab Selection */}
-        <div className={styles.tabContainer}>
+        {/* Tab Selection with continuous sliding active indicator */}
+        <div ref={tabContainerRef} className={styles.tabContainer} role="tablist" aria-label="Authentication mode">
+          <span
+            aria-hidden="true"
+            className={`${styles.tabSlider} ${animateSlider ? styles.tabSliderAnimated : ''}`}
+            style={{
+              transform: `translate3d(${slider.left}px, 0, 0)`,
+              width: slider.width,
+              opacity: slider.ready ? 1 : 0,
+            }}
+          />
           <button
+            ref={loginTabRef}
             type="button"
+            role="tab"
+            aria-selected={activeTab === 'login'}
             className={`${styles.tab} ${activeTab === 'login' ? styles.tabActive : ''}`}
             onClick={() => {
               setActiveTab('login');
@@ -98,7 +151,10 @@ export default function AuthModal({ onClose, onLoginSuccess }) {
             Sign In
           </button>
           <button
+            ref={registerTabRef}
             type="button"
+            role="tab"
+            aria-selected={activeTab === 'register'}
             className={`${styles.tab} ${activeTab === 'register' ? styles.tabActive : ''}`}
             onClick={() => {
               setActiveTab('register');
@@ -111,7 +167,7 @@ export default function AuthModal({ onClose, onLoginSuccess }) {
 
         {/* Error message */}
         {error && (
-          <div className={styles.errorBanner}>
+          <div className={styles.errorBanner} role="alert">
             <ShieldAlert size={16} />
             <span>{error}</span>
           </div>
@@ -121,10 +177,12 @@ export default function AuthModal({ onClose, onLoginSuccess }) {
         {activeTab === 'login' ? (
           <form onSubmit={handleLoginSubmit} className={styles.form}>
             <div className={styles.formGroup}>
-              <label className={styles.label}>
+              <label className={styles.label} htmlFor="login-email">
                 <Mail size={12} /> Email Address
               </label>
               <input
+                id="login-email"
+                name="email"
                 type="email"
                 className={styles.input}
                 placeholder="e.g. yourname@college.edu"
@@ -135,10 +193,12 @@ export default function AuthModal({ onClose, onLoginSuccess }) {
             </div>
 
             <div className={styles.formGroup}>
-              <label className={styles.label}>
+              <label className={styles.label} htmlFor="login-password">
                 <Lock size={12} /> Password
               </label>
               <input
+                id="login-password"
+                name="password"
                 type="password"
                 className={styles.input}
                 placeholder="••••••••"
@@ -148,20 +208,34 @@ export default function AuthModal({ onClose, onLoginSuccess }) {
               />
             </div>
 
-            <button type="submit" className={`btn btn-primary ${styles.submitBtn}`} disabled={loading}>
-              {loading ? 'Signing In...' : 'Sign In'}
+            <button
+              type="submit"
+              className={`btn btn-primary ${styles.submitBtn}`}
+              disabled={loading}
+              aria-busy={loading ? 'true' : undefined}
+            >
+              {loading ? (
+                <>
+                  <span className="neo-spinner" aria-hidden="true" />
+                  <span>Signing In...</span>
+                </>
+              ) : (
+                'Sign In'
+              )}
             </button>
           </form>
         ) : (
           <form onSubmit={handleRegisterSubmit} className={styles.form}>
             <div className={styles.formGroup}>
-              <label className={styles.label}>
+              <label className={styles.label} htmlFor="reg-name">
                 <UserIcon size={12} /> Full Name
               </label>
               <input
+                id="reg-name"
+                name="name"
                 type="text"
                 className={styles.input}
-                placeholder="e.g. John Doe"
+                placeholder="e.g. Aarav Sharma"
                 value={regName}
                 onChange={(e) => setRegName(e.target.value)}
                 required
@@ -169,13 +243,15 @@ export default function AuthModal({ onClose, onLoginSuccess }) {
             </div>
 
             <div className={styles.formGroup}>
-              <label className={styles.label}>
+              <label className={styles.label} htmlFor="reg-email">
                 <Mail size={12} /> Email Address
               </label>
               <input
+                id="reg-email"
+                name="email"
                 type="email"
                 className={styles.input}
-                placeholder="e.g. johndoe@college.edu"
+                placeholder="e.g. aarav@college.edu"
                 value={regEmail}
                 onChange={(e) => setRegEmail(e.target.value)}
                 required
@@ -183,10 +259,12 @@ export default function AuthModal({ onClose, onLoginSuccess }) {
             </div>
 
             <div className={styles.formGroup}>
-              <label className={styles.label}>
+              <label className={styles.label} htmlFor="reg-password">
                 <Lock size={12} /> Password (Min. 6 chars)
               </label>
               <input
+                id="reg-password"
+                name="password"
                 type="password"
                 className={styles.input}
                 placeholder="••••••••"
@@ -197,7 +275,6 @@ export default function AuthModal({ onClose, onLoginSuccess }) {
               />
             </div>
 
-            {/* Optional Admin Passcode Switch */}
             <div className={styles.checkboxContainer}>
               <label className={styles.checkboxLabel}>
                 <input
@@ -212,25 +289,38 @@ export default function AuthModal({ onClose, onLoginSuccess }) {
 
             {showAdminPass && (
               <div className={styles.formGroup} style={{ marginTop: '0.5rem' }}>
-                <label className={styles.label} style={{ color: 'var(--accent)' }}>
+                <label className={styles.label} htmlFor="reg-passcode" style={{ color: 'var(--accent)' }}>
                   <Key size={12} /> Admin Passcode
                 </label>
                 <input
+                  id="reg-passcode"
                   type="password"
                   className={styles.input}
-                  placeholder="e.g. admin123"
+                  placeholder="Enter admin passcode"
                   value={adminPasscode}
                   onChange={(e) => setAdminPasscode(e.target.value)}
                   required={showAdminPass}
                 />
                 <span className={styles.hintText}>
-                  Enter admin passcode to get posting privileges (Default is `admin123`).
+                  Enter your institution&apos;s bulletin poster passcode to unlock event publishing.
                 </span>
               </div>
             )}
 
-            <button type="submit" className={`btn btn-primary ${styles.submitBtn}`} disabled={loading}>
-              {loading ? 'Creating Account...' : 'Register'}
+            <button
+              type="submit"
+              className={`btn btn-primary ${styles.submitBtn}`}
+              disabled={loading}
+              aria-busy={loading ? 'true' : undefined}
+            >
+              {loading ? (
+                <>
+                  <span className="neo-spinner" aria-hidden="true" />
+                  <span>Creating Account...</span>
+                </>
+              ) : (
+                'Register'
+              )}
             </button>
           </form>
         )}

@@ -18,17 +18,32 @@ model User {
 }
 
 model Notice {
-  id          String   @id @default(uuid())
-  title       String
-  description String
-  category    String   // ACADEMIC, CULTURAL, SPORTS, TECHNICAL, CAREER, OTHER
-  date        DateTime // Event Date and Time
-  venue       String
-  organizer   String
-  contact     String
-  isFeatured  Boolean  @default(false)
-  image       String?
-  createdAt   DateTime @default(now())
-  userId      String?
-  user        User?    @relation(fields: [userId], references: [id])
+  id            String         @id @default(uuid())
+  title         String
+  description   String
+  category      String         // ACADEMIC, CULTURAL, SPORTS, TECHNICAL, CAREER, OTHER
+  date          DateTime       // Event Date and Time
+  venue         String
+  organizer     String
+  contact       String
+  isFeatured    Boolean        @default(false)
+  capacity      Int?
+  image         String?
+  createdAt     DateTime       @default(now())
+  userId        String?
+  user          User?          @relation(fields: [userId], references: [id])
+  registrations Registration[]
+}
+
+model Registration {
+  id            String   @id @default(uuid())
+  noticeId      String
+  userId        String?
+  attendeeName  String
+  attendeeEmail String
+  department    String?
+  createdAt     DateTime @default(now())
+  notice        Notice   @relation(fields: [noticeId], references: [id], onDelete: Cascade)
+
+  @@unique([noticeId, attendeeEmail])
 }

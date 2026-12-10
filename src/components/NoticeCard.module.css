@@ -17,8 +17,8 @@
 }
 
 .card:hover {
-  transform: translate(-4px, -4px);
-  box-shadow: 8px 8px 0px 0px var(--accent);
+  border-color: var(--ink);
+  box-shadow: 6px 6px 0px 0px var(--accent);
 }
 
 .cardFeatured {

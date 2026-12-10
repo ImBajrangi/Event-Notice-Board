@@ -9,7 +9,7 @@ const globalForPrisma = globalThis;
 let prisma = globalForPrisma.prismaGlobal ?? prismaClientSingleton();
 
 // Defensive check to handle hot-reloads during database schema updates
-if (prisma && !prisma.user) {
+if (prisma && (!prisma.user || !prisma.registration)) {
   prisma = prismaClientSingleton();
 }
 

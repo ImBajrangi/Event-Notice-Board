@@ -1,7 +1,7 @@
 import { NextResponse } from 'next/server';
 import { cookies } from 'next/headers';
 import prisma from '@/lib/db';
-import { verifyPassword, signToken } from '@/lib/auth';
+import { verifyPassword, signToken, getAuthCookieOptions } from '@/lib/auth';
 
 export async function POST(request) {
   try {
@@ -47,13 +47,7 @@ export async function POST(request) {
 
     // Set cookie
     const cookieStore = await cookies();
-    cookieStore.set('token', token, {
-      httpOnly: true,
-      secure: process.env.NODE_ENV === 'production',
-      sameSite: 'lax',
-      maxAge: 60 * 60 * 24 * 7, // 7 days
-      path: '/',
-    });
+    cookieStore.set('token', token, getAuthCookieOptions(request));
 
     return NextResponse.json({
       user: {

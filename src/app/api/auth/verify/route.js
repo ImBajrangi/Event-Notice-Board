@@ -6,17 +6,12 @@ export async function POST(request) {
     const { passcode } = body;
     const adminPasscode = process.env.ADMIN_PASSCODE || 'admin123';
 
-    if (passcode === adminPasscode) {
+    if (typeof passcode === 'string' && passcode === adminPasscode) {
       return NextResponse.json({ authorized: true });
     }
 
-    const isDefault = adminPasscode === 'admin123';
-    const errorMsg = isDefault 
-      ? 'Invalid passcode. Hint: admin123' 
-      : 'Invalid passcode.';
-
     return NextResponse.json(
-      { authorized: false, error: errorMsg },
+      { authorized: false, error: 'Invalid admin passcode.' },
       { status: 401 }
     );
   } catch (error) {

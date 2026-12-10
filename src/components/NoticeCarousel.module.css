@@ -150,8 +150,8 @@
 }
 
 .navButton:hover {
-  background: var(--wash);
-  transform: translateY(-50%) scale(1.05);
+  background: var(--ink);
+  color: var(--canvas);
 }
 
 .prevBtn {
